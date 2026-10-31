@@ -1,0 +1,15 @@
+node_modules/
+
+# regenerable render intermediates (frames, raw Cycles output, probes)
+renders/anim/
+renders/raw/
+renders/cycles/
+tools/georef_out/
+
+# local tooling noise
+*.log
+.mimosa/
+viewer/dist/
+__pycache__/
+renders/*.txt
+renders/diag-gpu.png

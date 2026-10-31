@@ -1,0 +1,420 @@
+[
+  {
+    "name": "01-front-heat-shield",
+    "w": 1500,
+    "h": 2000,
+    "cam": {
+      "az": 0,
+      "el": 2,
+      "dist": 560,
+      "look": 72,
+      "fov": 17
+    }
+  },
+  {
+    "name": "02-front-three-quarter",
+    "w": 1500,
+    "h": 2000,
+    "cam": {
+      "az": 45,
+      "el": 2.5,
+      "dist": 545,
+      "look": 72,
+      "fov": 17
+    }
+  },
+  {
+    "name": "03-profile-right",
+    "w": 1500,
+    "h": 2000,
+    "cam": {
+      "az": 90,
+      "el": 2,
+      "dist": 560,
+      "look": 72,
+      "fov": 17
+    }
+  },
+  {
+    "name": "04-rear-three-quarter",
+    "w": 1500,
+    "h": 2000,
+    "cam": {
+      "az": 135,
+      "el": 2.5,
+      "dist": 545,
+      "look": 72,
+      "fov": 17
+    }
+  },
+  {
+    "name": "05-rear-leeward",
+    "w": 1500,
+    "h": 2000,
+    "cam": {
+      "az": 180,
+      "el": 2,
+      "dist": 560,
+      "look": 72,
+      "fov": 17
+    }
+  },
+  {
+    "name": "06-rear-three-quarter-left",
+    "w": 1500,
+    "h": 2000,
+    "cam": {
+      "az": 225,
+      "el": 2.5,
+      "dist": 545,
+      "look": 72,
+      "fov": 17
+    }
+  },
+  {
+    "name": "07-profile-left",
+    "w": 1500,
+    "h": 2000,
+    "cam": {
+      "az": 270,
+      "el": 2,
+      "dist": 560,
+      "look": 72,
+      "fov": 17
+    }
+  },
+  {
+    "name": "08-front-three-quarter-left",
+    "w": 1500,
+    "h": 2000,
+    "cam": {
+      "az": 315,
+      "el": 2.5,
+      "dist": 545,
+      "look": 72,
+      "fov": 17
+    }
+  },
+  {
+    "name": "09-hero-low",
+    "w": 1500,
+    "h": 2000,
+    "cam": {
+      "az": 26,
+      "el": -2,
+      "dist": 470,
+      "look": 76,
+      "fov": 20
+    }
+  },
+  {
+    "name": "10-top-down",
+    "w": 1500,
+    "h": 2000,
+    "cam": {
+      "az": 20,
+      "dist": 48,
+      "camY": 208,
+      "look": 118,
+      "fov": 52
+    }
+  },
+  {
+    "name": "11-engine-bay",
+    "w": 1600,
+    "h": 1200,
+    "cam": {
+      "az": 20,
+      "dist": 4.2,
+      "camY": 13.6,
+      "look": 17.6,
+      "fov": 82
+    },
+    "fill": true
+  },
+  {
+    "name": "12-booster-portrait",
+    "w": 1500,
+    "h": 2000,
+    "cam": {
+      "az": 40,
+      "el": 3,
+      "dist": 265,
+      "look": 52,
+      "fov": 17
+    }
+  },
+  {
+    "name": "13-ship-portrait",
+    "w": 1500,
+    "h": 2000,
+    "cam": {
+      "az": 10,
+      "el": 3,
+      "dist": 178,
+      "look": 114,
+      "fov": 18
+    },
+    "tiles": "geo"
+  },
+  {
+    "name": "14-grid-fins",
+    "w": 1600,
+    "h": 1200,
+    "cam": {
+      "az": 45,
+      "el": 8,
+      "dist": 48,
+      "look": 80,
+      "fov": 24
+    }
+  },
+  {
+    "name": "15-aft-flaps",
+    "w": 1600,
+    "h": 1200,
+    "cam": {
+      "az": 68,
+      "el": 5,
+      "dist": 48,
+      "look": 98,
+      "fov": 26
+    },
+    "tiles": "geo"
+  },
+  {
+    "name": "16-nose-flaps",
+    "w": 1600,
+    "h": 1500,
+    "cam": {
+      "az": 14,
+      "el": 8,
+      "dist": 48,
+      "look": 129,
+      "fov": 26
+    },
+    "tiles": "geo"
+  },
+  {
+    "name": "17-hot-stage",
+    "w": 1600,
+    "h": 1200,
+    "cam": {
+      "az": 8,
+      "el": 14,
+      "dist": 58,
+      "look": 86,
+      "fov": 24
+    }
+  },
+  {
+    "name": "18-wide-site",
+    "w": 2000,
+    "h": 1200,
+    "cam": {
+      "az": 52,
+      "el": 3,
+      "dist": 820,
+      "look": 78,
+      "fov": 34
+    }
+  },
+  {
+    "name": "19-starbase-aerial",
+    "w": 1600,
+    "h": 1000,
+    "cam": {
+      "az": 205,
+      "el": 40,
+      "dist": 950,
+      "look": 25,
+      "fov": 38,
+      "tx": -140,
+      "tz": -30
+    }
+  },
+  {
+    "name": "20-pad-a-three-quarter",
+    "w": 1500,
+    "h": 1125,
+    "cam": {
+      "az": 130,
+      "el": 10,
+      "dist": 300,
+      "look": 55,
+      "fov": 35,
+      "tx": -20,
+      "tz": -20
+    }
+  },
+  {
+    "name": "21-tank-farm",
+    "w": 1500,
+    "h": 1000,
+    "cam": {
+      "az": 170,
+      "el": 15,
+      "dist": 330,
+      "look": 15,
+      "fov": 38,
+      "tx": -100,
+      "tz": -95
+    }
+  },
+  {
+    "name": "22-pad-b-wedge",
+    "w": 1500,
+    "h": 1000,
+    "cam": {
+      "az": 150,
+      "el": 15,
+      "dist": 310,
+      "look": 40,
+      "fov": 42,
+      "tx": -372,
+      "tz": 55
+    }
+  },
+  {
+    "name": "23-megabays",
+    "w": 1500,
+    "h": 1000,
+    "cam": {
+      "az": 8,
+      "el": 6,
+      "dist": 260,
+      "look": 45,
+      "fov": 40,
+      "tx": -1520,
+      "tz": -250
+    }
+  },
+  {
+    "name": "24-beach-view",
+    "w": 1500,
+    "h": 1000,
+    "cam": {
+      "az": 95,
+      "el": 5,
+      "dist": 800,
+      "look": 55,
+      "fov": 35,
+      "tx": 0,
+      "tz": -20,
+      "camY": 22
+    }
+  },
+  {
+    "name": "25-entrance-bust",
+    "w": 1400,
+    "h": 1050,
+    "cam": {
+      "az": 55,
+      "el": 7,
+      "dist": 15,
+      "look": 2.6,
+      "fov": 30,
+      "tx": -420,
+      "tz": -126,
+      "camY": 3.2
+    }
+  },
+  {
+    "name": "26-highway-drive",
+    "w": 1500,
+    "h": 1000,
+    "cam": {
+      "az": 262,
+      "el": 3,
+      "dist": 55,
+      "look": 3,
+      "fov": 45,
+      "tx": -395,
+      "tz": -142,
+      "camY": 3
+    }
+  },
+  {
+    "name": "27-catch",
+    "w": 1500,
+    "h": 1125,
+    "cam": {
+      "az": 128,
+      "el": 8,
+      "dist": 230,
+      "look": 88,
+      "fov": 26,
+      "tx": -20,
+      "tz": -12
+    }
+  },
+  {
+    "name": "28-nose-tiles",
+    "w": 1400,
+    "h": 1050,
+    "cam": {
+      "az": 58,
+      "el": 14,
+      "dist": 28,
+      "look": 121,
+      "fov": 26
+    }
+  },
+  {
+    "name": "29-hotstage",
+    "w": 1400,
+    "h": 1050,
+    "cam": {
+      "az": 24,
+      "el": 4,
+      "dist": 42,
+      "look": 93,
+      "fov": 30
+    }
+  },
+  {
+    "name": "30-liftoff",
+    "w": 1600,
+    "h": 1000,
+    "cam": {
+      "az": 95,
+      "el": 4,
+      "dist": 1050,
+      "look": 110,
+      "fov": 30,
+      "tx": 0,
+      "tz": -10,
+      "camY": 35
+    }
+  },
+  {
+    "name": "31-smoke-billow",
+    "w": 1500,
+    "h": 1000,
+    "cam": {
+      "az": 150,
+      "el": 9,
+      "dist": 320,
+      "look": 50,
+      "fov": 42,
+      "tx": -5,
+      "tz": -5,
+      "camY": 60
+    }
+  },
+  {
+    "name": "32-night-launch",
+    "w": 1600,
+    "h": 1000,
+    "cam": {
+      "az": 200,
+      "el": 7,
+      "dist": 850,
+      "look": 95,
+      "fov": 30,
+      "tx": -15,
+      "tz": -15,
+      "camY": 40
+    }
+  }
+]

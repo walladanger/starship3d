@@ -1,0 +1,15 @@
+{
+  "name": "starship3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Procedural, photoreal Starship + Super Heavy full-stack model and renderer",
+  "scripts": {
+    "build": "node viewer/build.mjs",
+    "shots": "node viewer/capture.mjs plan --plan viewer/shots.json"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.180.0"
+  }
+}

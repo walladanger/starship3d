@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Starship — procedural full stack</title>
+<style>
+  :root {
+    --ink: #e9edf2;
+    --dim: #8c97a4;
+    --line: rgba(255, 255, 255, 0.12);
+    --panel: rgba(12, 15, 19, 0.72);
+    --accent: #c9d6e4;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #06080a; overflow: hidden; }
+  body {
+    font: 13px/1.45 -apple-system, "Segoe UI", system-ui, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  #c { display: block; width: 100vw; height: 100vh; cursor: grab; }
+  #c:active { cursor: grabbing; }
+
+  #ui {
+    position: fixed; top: 18px; left: 18px; width: 286px;
+    padding: 16px 16px 14px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  }
+  h1 {
+    margin: 0 0 2px;
+    font-size: 15px; font-weight: 600; letter-spacing: 0.16em;
+  }
+  .sub { color: var(--dim); font-size: 11px; letter-spacing: 0.05em; margin-bottom: 12px; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 12px; }
+  dt { color: var(--dim); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; }
+  dd { margin: 0; font-variant-numeric: tabular-nums; font-size: 12px; }
+  .row { display: flex; align-items: center; gap: 10px; margin: 9px 0 3px; }
+  .row label { color: var(--dim); font-size: 11px; min-width: 58px; letter-spacing: 0.04em; }
+  input[type=range] { flex: 1; accent-color: #9fb4c9; height: 16px; }
+  button {
+    font: inherit; color: var(--ink);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--line);
+    border-radius: 6px; padding: 5px 9px; cursor: pointer;
+  }
+  button:hover { background: rgba(255, 255, 255, 0.12); }
+  #hide { width: 100%; margin-top: 12px; color: var(--dim); font-size: 11px; letter-spacing: 0.08em; }
+
+  #views {
+    position: fixed; left: 18px; right: 18px; bottom: 16px;
+    display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+    pointer-events: none;
+  }
+  #views button { pointer-events: auto; font-size: 11px; padding: 5px 9px; border-radius: 999px; }
+  #views button.on { background: rgba(201, 214, 228, 0.9); color: #10151a; border-color: transparent; }
+
+  #pill {
+    position: fixed; left: 18px; top: 18px; display: none;
+    font-size: 11px; letter-spacing: 0.1em; padding: 7px 11px; border-radius: 999px;
+  }
+  #hint {
+    position: fixed; right: 18px; top: 20px;
+    color: rgba(255, 255, 255, 0.34); font-size: 10.5px; letter-spacing: 0.06em;
+    pointer-events: none;
+  }
+  body.shot #hint, body.shot #views, body.shot #ui, body.shot #pill { display: none !important; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="ui">
+  <h1>STARSHIP</h1>
+  <div class="sub">Super Heavy · full stack · procedural reconstruction</div>
+  <dl>
+    <dt>Height</dt><dd>121.3 m stack · 139 m on mount</dd>
+    <dt>Diameter</dt><dd>9.0 m</dd>
+    <dt>Booster</dt><dd>71 m · 33 × Raptor</dd>
+    <dt>Ship</dt><dd>50.3 m · 6 × Raptor</dd>
+    <dt>Heat shield</dt><dd>hex tiles, windward face</dd>
+  </dl>
+  <div class="row"><label>Sun</label><input id="sun" type="range" min="0" max="360" value="118" step="1" /></div>
+  <div class="row"><label>Exposure</label><input id="exp" type="range" min="0.4" max="1.9" value="1" step="0.01" /></div>
+  <button id="hide">HIDE UI · H</button>
+</div>
+
+<button id="pill">SHOW UI · H</button>
+<div id="views"></div>
+<div id="hint">drag to orbit · scroll to zoom</div>
+
+<!--BUNDLE-->
+</body>
+</html>

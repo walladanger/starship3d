@@ -1,0 +1,5 @@
+[
+  { "name": "p4-nose", "w": 1200, "h": 900, "cam": { "az": 6, "el": 12, "dist": 30, "look": 122, "fov": 24 } },
+  { "name": "p4-hotstage", "w": 1200, "h": 900, "cam": { "az": 24, "el": 4, "dist": 42, "look": 93, "fov": 30 } },
+  { "name": "p4-catch", "w": 1400, "h": 900, "url": "file:///C:/Users/Warwick/.zcode/workspace/default/starship3d/viewer/dist/starship-viewer.html?catch=1", "cam": { "az": 128, "el": 8, "dist": 230, "look": 88, "fov": 26, "tx": -20, "tz": -12 } }
+]
