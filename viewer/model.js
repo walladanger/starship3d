@@ -8,6 +8,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { HEX_PATCH } from './materials.js';
 import { buildStarbase } from './site.js';
 import { buildPlume, buildPadSmoke, buildPlasma, buildBoiloff } from './launchfx.js';
+import { buildEarth } from './earth.js';
 
 export const R = 4.5; // vehicle radius (9 m diameter)
 export const OLM_TOP = 18.0; // orbital launch mount table height
@@ -818,6 +819,7 @@ export function buildWorld(MAT, rng, opts = {}) {
   let plasma = null;
   let smoke = null;
   let boiloff = null;
+  let earth = null;
   if (opts.launch || opts.anim) {
     plumeB = buildPlume(MAT, rng, 1);
     plumeS = buildPlume(MAT, rng, 0.55);
@@ -841,8 +843,16 @@ export function buildWorld(MAT, rng, opts = {}) {
     }
   }
 
+  // 1/10-scale planet for the orbit phase — anim builds get it; the default
+  // and catch GLBs stay clean
+  if (opts.anim || opts.earth) {
+    earth = buildEarth(rng);
+    root.add(earth.group);
+    if (!opts.anim) earth.setFade(1);
+  }
+
   return {
     root, tiles: ship.tiles, tileMeshes: ship.tileMeshes, tileShell: ship.tileShell,
-    booster, ship, plumeB, plumeS, plasma, smoke, boiloff,
+    booster, ship, plumeB, plumeS, plasma, smoke, boiloff, earth,
   };
 }

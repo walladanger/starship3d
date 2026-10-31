@@ -136,7 +136,9 @@ export function makeSkyDome(THREE, sun = SUN) {
     side: THREE.BackSide,
     depthWrite: false,
     fog: false,
+    transparent: true,
     uniforms: {
+      uOpacity: { value: 1.0 }, // faded out during the Earth handoff (anim.js)
       sunDir: { value: sunDir },
       zenith: { value: new THREE.Color('#0a2c63') },
       mid: { value: new THREE.Color('#2f6ba8') },
@@ -154,6 +156,7 @@ export function makeSkyDome(THREE, sun = SUN) {
     `,
     fragmentShader: `
       uniform vec3 sunDir, zenith, mid, horizon, haze, ground, sunCol;
+      uniform float uOpacity;
       varying vec3 vDir;
       void main() {
         vec3 d = normalize(vDir);
@@ -173,7 +176,7 @@ export function makeSkyDome(THREE, sun = SUN) {
         sky += sunCol * pow(ca, 42.0) * 0.20;
         sky += sunCol * pow(ca, 4.0) * 0.02 * smoothstep(-0.1, 0.3, h);
 
-        gl_FragColor = vec4(sky, 1.0);
+        gl_FragColor = vec4(sky, uOpacity);
       }
     `,
   });

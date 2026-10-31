@@ -325,6 +325,7 @@ function init() {
     antialias: true,
     powerPreference: 'high-performance',
     preserveDrawingBuffer: true,
+    logarithmicDepthBuffer: true, // the planet is 637 km in radius — linear depth dies at that range
   });
   renderer.setPixelRatio(1);
   renderer.setSize(window.innerWidth, window.innerHeight, false);
@@ -420,6 +421,9 @@ function init() {
       plasma: world.plasma,
       smoke: world.smoke,
       boiloff: world.boiloff,
+      earth: world.earth,
+      dome,
+      water: world.root.getObjectByName('Water'),
       applyCam,
       view,
       free: P.get('free') === '1', // user-driven orbit; target tracks the vehicle
@@ -460,7 +464,7 @@ function init() {
   }
 
   // ---------------- camera
-  camera = new THREE.PerspectiveCamera(18, window.innerWidth / window.innerHeight, 1.0, 300000);
+  camera = new THREE.PerspectiveCamera(18, window.innerWidth / window.innerHeight, 1.0, 3000000);
   applyCam();
 
   // ---------------- post

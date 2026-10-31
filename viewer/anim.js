@@ -67,7 +67,7 @@ const PHASES = [
   [131, 'BOOSTER COAST · GRID FINS', 'booster'],
   [150, 'SHIP COAST', 'ship'],
   [160, 'SHIP RE-ENTRY', 'ship'],
-  [174, 'BOOSTER LANDING BURN', 'booster'],
+  [168, 'BOOSTER LANDING BURN', 'booster'],
   [186, 'BOOSTER CATCH', 'booster'],
   [190, 'SHIP SPLASHDOWN', 'ship'],
   [194, 'MISSION COMPLETE', 'ship'],
@@ -86,7 +86,9 @@ const CAMS = [
   [105, { az: -28, el: 12, dist: 1500, look: 120, fov: 36, follow: 'booster' }],
   [128, { az: -62, el: 20, dist: 4200, look: 110, fov: 38, follow: 'booster' }],
   [142, { az: 40, el: 34, dist: 1600, look: 100, fov: 38, follow: 'booster' }],
-  [158, { az: 82, el: 16, dist: 850, look: 90, fov: 34, follow: 'booster' }],
+  [149, { az: 28, el: 24, dist: 26000, look: 110, fov: 46, follow: 'ship', cut: true }],
+  [156, { az: 12, el: 30, dist: 15000, look: 120, fov: 44, follow: 'ship' }],
+  [158, { az: 82, el: 16, dist: 850, look: 90, fov: 34, follow: 'booster', cut: true }],
   [170, { az: 118, el: 10, dist: 420, look: 80, fov: 34, follow: 'booster' }],
   [176, { az: 140, el: 4, dist: 290, look: 70, fov: 33, tx: -30, tz: -10 }],
   [184, { az: 142, el: 9, dist: 230, look: 75, fov: 34, tx: -30, tz: -10 }],
@@ -120,7 +122,7 @@ function fmtClock(mt) {
 }
 
 export function createLaunchAnim(ctx) {
-  const { booster, ship, plumeB, plumeS, plasma, smoke, boiloff, applyCam, view, dirtyFn, shakeFn } = ctx;
+  const { booster, ship, plumeB, plumeS, plasma, smoke, boiloff, earth, dome, water, applyCam, view, dirtyFn, shakeFn } = ctx;
 
   const S = { playing: false, t: -12, dur: 195, free: !!ctx.free, ended: false };
 
@@ -264,9 +266,21 @@ export function createLaunchAnim(ctx) {
     while (i < CAMS.length - 1 && CAMS[i][0] <= t) i++;
     const a = CAMS[Math.max(0, i - 1)];
     const b = CAMS[i];
-    const u = smooth(Math.min(Math.max((t - a[0]) / Math.max(b[0] - a[0], 1e-6), 0), 1));
     const pa = a[1];
     const pb = b[1];
+    // a cut key holds the previous params until its own timestamp, then the
+    // camera jumps — that's how the film switches shots mid-flight
+    if (pb.cut && t < b[0]) {
+      const out = { ...pa };
+      if (pa.follow) {
+        const v = vehicleAt(pa.follow === 'ship' ? SHIP : BOOSTER, t);
+        out.tx = v.east;
+        out.tz = 0;
+        out.look = Math.max(v.alt, 12); // the hold must keep tracking its vehicle
+      }
+      return out;
+    }
+    const u = smooth(Math.min(Math.max((t - a[0]) / Math.max(b[0] - a[0], 1e-6), 0), 1));
     const out = {};
     for (const k of ['az', 'el', 'dist', 'look', 'fov']) out[k] = lerp(pa[k], pb[k], u);
     const follow = pb.follow || pa.follow;
@@ -343,6 +357,27 @@ export function createLaunchAnim(ctx) {
       const c = camAt(t);
       Object.assign(view, c);
       applyCam();
+    }
+
+    // planet handoff: above ~15 km the flat world cross-fades to the Earth
+    // sphere (1/10 scale — curvature reads dramatically at 100 km)
+    if (earth) {
+      const focusAlt = Math.max(b.alt, s.alt);
+      const f = Math.min(Math.max((focusAlt - 15000) / 20000, 0), 1);
+      const fade = f * f * (3 - 2 * f);
+      earth.setFade(fade, t);
+      if (dome) {
+        dome.material.uniforms.uOpacity.value = 1 - fade;
+        dome.visible = fade < 0.999;
+      }
+      if (water) {
+        water.traverse((o) => {
+          if (o.isMesh && o.material) {
+            o.material.transparent = true;
+            o.material.opacity = 1 - fade;
+          }
+        });
+      }
     }
 
     if (hud.root) updateHud(t, b, s, pi);

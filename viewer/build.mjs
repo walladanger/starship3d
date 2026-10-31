@@ -19,6 +19,7 @@ const result = await esbuild.build({
   legalComments: 'none',
   write: false,
   logLevel: 'info',
+  loader: { '.jpg': 'dataurl', '.png': 'dataurl' }, // earth textures inline — page runs from file://
 });
 
 const js = result.outputFiles[0].text;
